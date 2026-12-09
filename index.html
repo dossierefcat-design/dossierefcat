@@ -269,6 +269,11 @@
     .tour-dim { position: fixed; inset: 0; background: rgba(9, 9, 11, .45); }
     .tour-hl { position: relative; z-index: 241 !important; box-shadow: 0 0 0 4px #8b5cf6, 0 0 0 9999px rgba(9, 9, 11, 0) !important; border-radius: 12px; background: #fff !important; }
     .tour-card { position: fixed; background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25); z-index: 242; }
+    .login-feat { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 12px 14px; }
+    .login-feat b { display: block; font-size: 14px; color: #fff; }
+    .login-feat span:not(.lf-ic) { display: block; font-size: 12px; color: rgba(255,255,255,.62); line-height: 1.35; margin-top: 2px; }
+    .login-feat .lf-ic { width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+    html.ed-individual .login-centre-only { display: none !important; }
     html:not(.is-admin) .admin-only { display: none !important; }
     .legal-text h4 { font-weight: 800; color: #18181b; margin-top: 12px; }
     .legal-text ul { list-style: disc; padding-left: 18px; }
@@ -280,27 +285,76 @@
 <body class="min-h-full flex flex-col text-zinc-900 bg-[#fafafa] md:pl-20 lg:pl-64 pb-20 md:pb-0">
 
   <!-- ================= PANTALLA D'ACCÉS PRIVADA ================= -->
-  <div id="loginOverlay" class="fixed inset-0 bg-zinc-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-zinc-200 p-8 space-y-6">
-      <div class="text-center space-y-2">
-        <img id="loginLogo" alt="" class="hidden max-h-20 max-w-[200px] mx-auto object-contain">
-        <div id="loginLockIcon" class="w-12 h-12 rounded-2xl bg-zinc-900 text-white flex items-center justify-center mx-auto text-lg shadow-subtle">
-          <i class="fa-solid fa-lock"></i>
+  <div id="loginOverlay" class="fixed inset-0 z-50 overflow-y-auto bg-[#0e1a2b]">
+    <div class="min-h-full flex flex-col lg:flex-row">
+      <!-- Part visual -->
+      <div class="login-hero relative overflow-hidden flex-1 lg:min-h-screen px-7 pt-8 pb-24 sm:pt-10 lg:p-14 flex flex-col justify-center text-white">
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="3">
+            <rect x="40" y="40" width="720" height="520" rx="6"/>
+            <line x1="400" y1="40" x2="400" y2="560"/>
+            <circle cx="400" cy="300" r="70"/>
+            <path d="M40 190 H150 V410 H40"/><path d="M760 190 H650 V410 H760"/>
+            <path d="M150 230 A70 70 0 0 1 150 370"/><path d="M650 230 A70 70 0 0 0 650 370"/>
+          </g>
+          <circle cx="690" cy="110" r="120" fill="#22c55e" fill-opacity=".10"/>
+          <circle cx="120" cy="520" r="160" fill="#3b82f6" fill-opacity=".10"/>
+          <circle cx="560" cy="500" r="70" fill="#f59e0b" fill-opacity=".10"/>
+        </svg>
+        <div class="relative max-w-xl">
+          <div class="flex items-center gap-3 mb-8">
+            <div class="w-12 h-12 rounded-2xl bg-white text-[#0e1a2b] flex items-center justify-center p-2.5 shadow-lg">
+              <svg viewBox="0 0 24 24" fill="none" class="w-full h-full" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="5" r="2.2" fill="currentColor" stroke="none"/><path d="M5 19l4-3 3 2 4-5-2-4-4 1-2 4"/><path d="M12 11l2-3 4 1"/></svg>
+            </div>
+            <div class="text-[11px] font-bold uppercase tracking-[.2em] text-white/60">EF Competencial · LOMLOE</div>
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.02]">Dossier<br><span class="text-[#4ade80]">d'Educació</span> Física</h1>
+          <p class="login-centre-only mt-4 text-base sm:text-lg text-white/75 font-medium">Departament d'Educació Física · Institut Ciutat de Balaguer</p>
+          <p class="ind-only mt-4 text-base sm:text-lg text-white/75 font-medium">El quadern competencial pensat per a docents d'EF: programa, passa llista, avalua i treu les notes en un sol lloc.</p>
+          <div class="mt-8 hidden sm:grid grid-cols-2 gap-3 max-w-lg">
+            <div class="login-feat"><span class="lf-ic bg-[#22c55e]/20 text-[#4ade80]"><i class="fa-solid fa-layer-group"></i></span><div><b>SdA LOMLOE</b><span>Criteris i sabers oficials, rúbriques i sessions</span></div></div>
+            <div class="login-feat"><span class="lf-ic bg-[#3b82f6]/20 text-[#93c5fd]"><i class="fa-solid fa-clipboard-check"></i></span><div><b>Diari de classe</b><span>Assistència, actitud i avaluació en segons</span></div></div>
+            <div class="login-feat"><span class="lf-ic bg-[#f59e0b]/20 text-[#fcd34d]"><i class="fa-solid fa-chart-simple"></i></span><div><b>Notes automàtiques</b><span>De l'objectiu al trimestre, sense fulls de càlcul</span></div></div>
+            <div class="login-feat"><span class="lf-ic bg-[#a855f7]/20 text-[#d8b4fe]"><i class="fa-solid fa-people-group"></i></span><div><b>Treball en equip</b><span>Biblioteca de SdA i horari del departament</span></div></div>
+          </div>
+          <!-- Pictogrames esportius -->
+          <div class="hidden sm:flex items-end gap-5 mt-10 opacity-90" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="2" fill="#4ade80" stroke="none"/><path d="M5 20l4-3 3 2 4-5-2-4-4 1-2 4"/><path d="M12 11l2-3 4 1"/></svg>
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="3.5" r="2" fill="#93c5fd" stroke="none"/><path d="M12 7v7M7 9l5 2 5-2M9 22l3-8 3 8"/></svg>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3 3 3 9.8 0 12.8M18.4 5.6c-3 3-3 9.8 0 12.8"/></svg>
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#d8b4fe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="4" r="2" fill="#d8b4fe" stroke="none"/><path d="M7 7l2 6-3 8M9 13l5 2 3 6M8 9l6-3 4 2"/></svg>
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2"><circle cx="12" cy="14" r="8"/><path d="M12 14l3-3M10 2h4M12 2v4"/></svg>
+          </div>
         </div>
-        <h3 class="text-xl font-black tracking-tight text-zinc-900">Quadern d'Educació Física</h3>
-        <p id="loginCentre" class="text-xs font-semibold text-zinc-600 hidden"></p>
-        <p class="text-xs text-zinc-500">Inicia sessió per sincronitzar les teves classes i notes al núvol.</p>
       </div>
-
-      <div class="space-y-3 text-xs">
-        <button id="googleSignInBtn" onclick="signInWithGoogle()" class="w-full flex items-center justify-center gap-3 bg-white hover:bg-zinc-50 border border-zinc-300 text-zinc-800 font-bold py-3 rounded-xl transition shadow-subtle text-sm disabled:opacity-50">
-          <svg viewBox="0 0 48 48" class="w-5 h-5"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-          Entrar amb Google
-        </button>
-        <p class="dept-only text-center text-[11px] text-zinc-400">Fes servir el teu compte de l'XTEC. Les dades només les podràs veure tu.</p>
-        <p class="ind-only text-center text-[11px] text-zinc-400">Entra amb el teu compte de Google (personal o de la feina). Les teves classes i notes només les podràs veure tu.</p>
-        <p class="ind-only text-center"><button type="button" onclick="showPrivacyPolicy()" class="text-[11px] font-semibold text-zinc-500 underline">Privacitat i condicions d'ús</button></p>
-        <div id="authErrorMsg" class="hidden text-[11px] text-rose-600 font-semibold bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-center"></div>
+      <!-- Accés -->
+      <div class="relative lg:w-[460px] shrink-0 flex items-center justify-center px-4 pb-10 lg:p-10 -mt-16 lg:mt-0 lg:bg-[#f6f5f1]">
+        <div class="bg-white rounded-[28px] shadow-2xl w-full max-w-md p-7 sm:p-8 space-y-6 border border-zinc-100">
+          <div class="text-center space-y-2">
+            <img id="loginLogo" alt="" class="hidden max-h-20 max-w-[200px] mx-auto object-contain">
+            <div id="loginLockIcon" class="w-14 h-14 rounded-2xl bg-[#0e1a2b] text-white flex items-center justify-center mx-auto shadow-lg p-3">
+              <svg viewBox="0 0 24 24" fill="none" class="w-full h-full" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="5" r="2.2" fill="currentColor" stroke="none"/><path d="M5 19l4-3 3 2 4-5-2-4-4 1-2 4"/><path d="M12 11l2-3 4 1"/></svg>
+            </div>
+            <h3 class="text-2xl font-black tracking-tight text-zinc-900">Benvingut/da!</h3>
+            <p id="loginCentre" class="text-xs font-semibold text-zinc-600 hidden"></p>
+            <p class="text-sm text-zinc-500">Entra per tenir les teves classes, SdA i notes sincronitzades a l'iPad, a l'ordinador i al mòbil.</p>
+          </div>
+          <div class="space-y-3 text-xs">
+            <button id="googleSignInBtn" onclick="signInWithGoogle()" class="w-full flex items-center justify-center gap-3 bg-[#0e1a2b] hover:bg-[#1b2c45] text-white font-bold py-3.5 rounded-2xl transition shadow-lg text-[15px] disabled:opacity-50">
+              <span class="w-7 h-7 rounded-full bg-white flex items-center justify-center"><svg viewBox="0 0 48 48" class="w-4 h-4"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg></span>
+              Entrar amb Google
+            </button>
+            <p class="login-centre-only text-center text-[11px] text-zinc-400">Fes servir el teu compte de l'XTEC. Les dades només les podràs veure tu.</p>
+            <p class="ind-only text-center text-[11px] text-zinc-400">Amb el teu compte de Google, personal o de la feina. Les teves classes i notes només les podràs veure tu.</p>
+            <div class="flex items-center justify-center gap-4 pt-1 text-[11px] text-zinc-400">
+              <span><i class="fa-solid fa-lock mr-1"></i>Dades privades</span>
+              <span><i class="fa-solid fa-rotate mr-1"></i>Sincronització</span>
+              <span><i class="fa-solid fa-tablet-screen-button mr-1"></i>iPad i mòbil</span>
+            </div>
+            <p class="ind-only text-center"><button type="button" onclick="showPrivacyPolicy()" class="text-[11px] font-semibold text-zinc-500 underline">Privacitat i condicions d'ús</button></p>
+            <div id="authErrorMsg" class="hidden text-[11px] text-rose-600 font-semibold bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-center"></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
